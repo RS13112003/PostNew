@@ -3,24 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>View content</title>
+    <link rel="icon" href="/PostNest.png" type="image/png">
+    <title>PostNest — Post Details</title>
     <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-    
-    <h2>Here is your full Post in details</h2>
-    <div class="post">
-        <div class="container-view">
-            <p>ID : <%= user.id %> </p>
-            <h3 class="username">Username : <%= user.username %> </h3>
-            <h4>Email :  <%= user.email %> </h4>
+<body class="photo-background">
+
+    <nav>
+        <a href="/postnest" class="brand">
+            <img src="/PostNest.png" alt="PostNest logo">
+            PostNest 
+        </a>
+        <a href="/postnest">Home</a>
+        <a href="/users">Posts</a>
+        <a href="/users/new" class="nav-cta">New Post</a>
+    </nav>
+
+    <main class="page">
+        <div class="page-header post-heading">
+            <h1>Post</h1>
         </div>
-        <textarea name="content" rows="10" cols="10"> <%= user.content %> </textarea>
-        <br> <br>
-        <form method="get" action="/users">
-            <button class="back-btn">Back</button>
-        </form>
-    </div>
+
+        <article class="post">
+            <div class="container-view">
+                <div class="author-row">
+                    <div class="avatar" aria-hidden="true"><%= user.username.trim().charAt(0).toUpperCase() %></div>
+                    <div>
+                        <h3 class="username"><%= user.username %></h3>
+                        <h4><%= user.email %></h4>
+                    </div>
+                </div>
+                <p>ID: <%= user.id %></p>
+            </div>
+            <textarea name="content" rows="10" cols="10" readonly><%= user.content %></textarea>
+            <form method="get" action="/users">
+                <button class="back-btn" type="submit">← Back to Posts</button>
+            </form>
+        </article>
+    </main>
 
 </body>
 </html>

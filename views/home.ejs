@@ -5,42 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="/PostNest.png" type="image/png">
     <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>PostNest — Your community</title>
 </head>
-<body>
+<body class="photo-background">
 
     <nav>
-        <a href="/postnest" class="brand" style="color: #D946EF;">
+        <a href="/postnest" class="brand">
             <img src="/PostNest.png" alt="PostNest logo">
-            PostNest 
+            PostNest
         </a>
-        <a href="/postnest"> <i class="fa-solid fa-house"> </i> Home</a>
-        <a href="/users"> <i class="fa-solid fa-user"> </i> Users</a>
+        <a href="/postnest" class="nav-active">Home</a>
+        <a href="/users">Posts</a>
+        <a href="/users/new" class="nav-cta">New Post</a>
     </nav>
 
-    <div class="page">
+    <main class="page">
 
-        <div class="page-header">
-            <h1>User <span class="accent">Dashboard</span></h1>
-            <p class="subtitle">Overview of all registered users in the database.</p>
-        </div>
-
-        <div class="stat-grid">
-            <div class="stat-card">
-                <div class="label">Total Users</div>
-                <div class="number"><%= count %></div>
-            </div> 
-            <div class="stat-card">
-                <div class="label">Database</div>
-                <div class="number" style="font-size:1.4rem; padding-top:8px; color: var(--accent2);">MySQL</div>
+        <section class="hero">
+            <div class="page-header">
+                <h1>A place to put your thoughts.</h1>
+                <p class="subtitle">Read what others are sharing, or add a few words of your own</p>
+                <div class="home-actions">
+                    <a href="/users" class="btn btn-primary">Read the posts</a>
+                    <a href="/users/new" class="btn">Write a post</a>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="home-actions">
-            <a href="/users" class="btn btn-primary">View All Users →</a>
-        </div>
+        <section class="stat-grid" aria-label="Post count">
 
-    </div>
+            <div class="stat-card">
+                <div class="label">Posts shared so far</div>
+                <div class="number"><%= count %></div>
+                <p class="stat-note">New posts appear at the top of the list</p>
+            </div>
+
+            <a href="/users" class="stat-card home-card-link">
+                <div class="label">Take a look</div>
+                <div class="number">Read a post</div>
+                <p class="stat-note">Browse what people have shared</p>
+            </a>
+
+            <a href="/users/new" class="stat-card home-card-link">
+                <div class="label">Add your thought</div>
+                <div class="number">Write a post</div>
+                <p class="stat-note">Share a thought of your own</p>
+            </a>
+        </section>
+
+    </main>
 
 </body>
 </html>

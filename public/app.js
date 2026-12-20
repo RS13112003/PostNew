@@ -14,13 +14,9 @@ else if (params.get("error") === "wrong_password"){
 }
 
 function confirmDelete(userId, correctPassword) {
-        let entered = prompt("Enter your password to delete:");
+    let entered = prompt("Enter your password to delete:");   
+    if (entered === null) return; // user clicked Cancel    
+    if (entered === correctPassword) window.location.href = `/users/${userId}/delete`;
+    else  alert("Wrong password! Try again.");
         
-        if (entered === null) return; // user clicked Cancel
-        
-        if (entered === correctPassword) {
-            window.location.href = `/users/${userId}/delete`;
-        } else {
-            alert("Wrong password! Try again.");
-        }
 }
