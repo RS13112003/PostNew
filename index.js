@@ -79,9 +79,9 @@ app.get("/users",(req,res)=>{
 // View Route
 app.get("/users/:id/view",(req,res)=>{
     let {id} = req.params;
-    let q = `select * from user where id='${id}'`;
+    let q = `select * from user where id= ?`;
     try{
-    connection.query(q,(err,users)=>{
+    connection.query(q,[id],(err,users)=>{
         let user=users[0];
         if(err) throw(err);
         console.log(user)
