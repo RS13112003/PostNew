@@ -18,10 +18,13 @@ app.use(express.static(path.join(__dirname, "public")));
 
 const connection = mysql.createConnection({
     host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 4000),
     user: process.env.DB_USER,
     database: process.env.DB_NAME,
-    password: process.env.DB_PASSWORD
-  
+    password: process.env.DB_PASSWORD,
+    ssl: {
+        minVersion: "TLSv1.2"
+    }
 });
 
 // Home Route 
@@ -145,7 +148,7 @@ app.get("/users/:id/delete", (req, res) => {
     });
 });
 
-app.listen(port,()=>{
+app.listen(port,"0.0.0.0", ()=>{
     console.log(`App is listening to port ${port}`)
 })
 
